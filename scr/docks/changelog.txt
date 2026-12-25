@@ -1,4 +1,4 @@
-new in 1.6
+New in 1.6.
 Added the ability to add, edit, remove, and view effect statuses in the scenario manager menu. You can also view how many entries their are for the effects file in the scenario statistics menu.
 Added a new file called effects.list. This file will be discussed more in depth in the readme.
 Added the ability to skip the sounds that are herd after reaching the death screen upon being killed.
@@ -9,7 +9,7 @@ Fixed a bug where pressing enter to confirm the final edits of a template catego
 Updated dialogs in various menus to tell the user what to do after reading one.
 Added the ability to edit the template categories you've created prior to saving it. A menu will show up asking the user if they'd like to make final edits to their template categories before saving it.
 Made it so when you add tokens to a template category, the braces around the token is automatically inserted to folow the structure of the actual templates file.
-new in 1.5
+New in 1.5.
 Added error checking to adding template categories in the add scenarios menu.
 Recoded the template categories item in the add scenarios menu to be fully guided with input promptss for each token and text the template requires in order to use it.
 Recoded the scenario statistics menu to be less verbose when going through the scenario components.
@@ -20,7 +20,7 @@ Added a new file called templates.list. This file will be discussed more in dept
 Made it so the add, edit, remove, and view scenario menus no longer ask the user to choose a scenario pack that they'd like to use. From now on, the promp will only show up in the scenario manager and statistic menus.
 Made it so if there's only one scenario pack found in the data/scenarios directory, the app will now auto select that pack for use, instead of bringing up the menu to choose it every time.
 Added error checking to each list file found in the edit scenarios menu.
-new in 1.4.
+New in 1.4.
 Added the ability to edit scenarios in the scenario manager menu.
 Renamed the scenario editor menu to scenario manager menu.
 Fixed an issue where the scenario statistics menu would incorrectly provide information for files that didn't contain any written data.
@@ -31,7 +31,7 @@ Updated all of the add and remove dialog messages to notify the user of the file
 You can now view how many entries their are for the pains file in the statistics menu.
 Added the ability to add, remove, and view pain messages in the scenario editor menu.
 Added a new file called pains.list. This file will be discussed more in depth in the readme.
-new in 1.3
+New in 1.3.
 Updated the readme file with added keyboard shortcuts.
 Fixed an issue where removing a scenario item such as action and attack would incorrectly rewrite the file with only a few entries left in the scenario editor menu.
 Added error checking to the add scenarios menu for all of their corresponding input boxes.
@@ -42,7 +42,7 @@ Made it so health stats will now only be spoken in percentages when pressing the
 Made it so adjusting the ambience and music volume is now les verbose in the generator section of the app.
 Added back the remove scenarios menu. It actually works this time.
 Fixed sounds not fading correctly upon pressing escape to go back to the main menu.
-new in 1.2
+New in 1.2.
 The sounds will now be compiled with the game's executable. Therefore, it will no longer be needed in the main game directory.
 Wiped out the remove scenarios menu.
 The scenarios viewer will now tell you how many entries their are when viewing any of the file lists upon focusing on an entry.
@@ -53,7 +53,7 @@ You can now adjust ambience and music volume while they are playing. To adjust t
 You can now view all of the scenario entries in the view scenarios menu.
 Made it so if you were in a menu within a menu, you can easyly go back to the previous menu, rather than it taking you back to the main menu when you press the back option.
 Seperated the scenario edotor menu into 2 different sections to better organize the entry lists.
-new in 1.1
+New in 1.1.
 Added the scenario editor menu to add and remove entries found in the various files discussed in the statistics menu.
 You can now view how many entries their are for the attacks file in the statistics menu.
 Added some music to the scenario generator.
@@ -64,7 +64,7 @@ Removed up and down navigation in certain menus.
 Fixed sounds not destroying themselves propperly upon entering the main menu after death.
 Fixed an issue that caused deaths to repeatedly occur every time the user pressed the generate scenario option in the main menu.
 Finally implemented a basic menu to control the app. You can use your arrow keys to navigate between the different options, and press enter to activate it. As of right now, you can only generate scenarios and exit the app, right from within the menu itself.
-new in 1.0
+New in 1.0.
 Added ambience to the scenario generator.
 Fixed dlgs. You can no longer press and hold the letter A to bypass them.
 Cleaned up some unneeded lines givvin in some of the file lists, particularly the ones given in attacks.list, actions.list, and moods.list.
