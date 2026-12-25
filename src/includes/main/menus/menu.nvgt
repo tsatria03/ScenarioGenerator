@@ -1,12 +1,12 @@
 void mainmenu()
 {
 setupmenu();
-m.add_item_tts("generate scenario", "gen");
-m.add_item_tts("scenario manager", "manage");
-m.add_item_tts("scenario statistics", "stats");
-m.add_item_tts("exit", "ex");
-int mres=m.run("Main menu. Please choose an option with your arrow keys, then press enter to activate one.",true);
-string main=m.get_item_name(mres);
+m.add_item("generate scenario", "gen");
+m.add_item("scenario manager", "manage");
+m.add_item("scenario statistics", "stats");
+m.add_item("exit", "ex");
+int mres=runmenu("Main menu. Please choose an option with your arrow keys, then press enter to activate one.");
+string main=itemname(mres);
 if(mres==0)
 {
 speak("exiting");
@@ -17,12 +17,12 @@ if(main=="gen")
 {
 m.fade_music();
 setupmenu(false);
-m.add_item_tts("female", "fl");
-m.add_item_tts("male", "ml");
-m.add_item_tts("neutral", "nt");
-m.add_item_tts("back", "back");
-int mres=m.run("Choose the character's gender you'd like to use for this generation.",true);
-string gend=m.get_item_name(mres);
+m.add_item("female", "fl");
+m.add_item("male", "ml");
+m.add_item("neutral", "nt");
+m.add_item("back", "back");
+int mres=runmenu("Choose the character's gender you'd like to use for this generation.");
+string gend=itemname(mres);
 if(mres==0)
 {
 mainmenu();
@@ -51,9 +51,9 @@ else
 setupmenu(false);
 for(uint i=0; i<senarpacks.length(); i++)
 {
-m.add_item_tts(senarpacks[i], senarpacks[i]);
+m.add_item(senarpacks[i], senarpacks[i]);
 }
-int mres=m.run("Choose the scenario pack you'd like to use for this generation.", true);
+int mres=runmenu("Choose the scenario pack you'd like to use for this generation.");
 if(mres==0)
 {
 mainmenu();
@@ -97,9 +97,9 @@ else
 setupmenu(false);
 for(uint i=0; i<senarpacks.length(); i++)
 {
-m.add_item_tts(senarpacks[i], senarpacks[i]);
+m.add_item(senarpacks[i], senarpacks[i]);
 }
-int mres=m.run("Choose the scenario pack you'd like to use for this generation.", true);
+int mres=runmenu("Choose the scenario pack you'd like to use for this generation.");
 if(mres==0)
 {
 mainmenu();
@@ -143,9 +143,9 @@ else
 setupmenu(false);
 for(uint i=0; i<senarpacks.length(); i++)
 {
-m.add_item_tts(senarpacks[i], senarpacks[i]);
+m.add_item(senarpacks[i], senarpacks[i]);
 }
-int mres=m.run("Choose the scenario pack you'd like to use for this generation.", true);
+int mres=runmenu("Choose the scenario pack you'd like to use for this generation.");
 if(mres==0)
 {
 mainmenu();
@@ -189,9 +189,9 @@ else
 setupmenu();
 for(uint i=0; i<senarpacks.length(); i++)
 {
-m.add_item_tts(senarpacks[i], senarpacks[i]);
+m.add_item(senarpacks[i], senarpacks[i]);
 }
-int mres=m.run("Choose the scenario pack you'd like to use in this menu.", true);
+int mres=runmenu("Choose the scenario pack you'd like to use in this menu.");
 if(mres==0)
 {
 mainmenu();
@@ -225,9 +225,9 @@ else
 setupmenu();
 for(uint i=0; i<senarpacks.length(); i++)
 {
-m.add_item_tts(senarpacks[i], senarpacks[i]);
+m.add_item(senarpacks[i], senarpacks[i]);
 }
-int mres=m.run("Choose the scenario pack you'd like to use in this menu.", true);
+int mres=runmenu("Choose the scenario pack you'd like to use in this menu.");
 if(mres==0)
 {
 mainmenu();
@@ -253,16 +253,16 @@ exit();
 void scencredmenu()
 {
 setupmenu();
-m.add_item_tts("add scenarios", "ascen");
-m.add_item_tts("edit scenarios", "escen");
-m.add_item_tts("remove scenarios", "rscen");
-m.add_item_tts("view scenarios", "vscen");
-m.add_item_tts("back", "back");
+m.add_item("add scenarios", "ascen");
+m.add_item("edit scenarios", "escen");
+m.add_item("remove scenarios", "rscen");
+m.add_item("view scenarios", "vscen");
+m.add_item("back", "back");
 string[] senarpacks=find_directories("data/scenarios/*");
 int mres;
-if(senarpacks.length()==1) mres=m.run("Scenario manager menu.",true);
-else if(senarpacks.length()>1) mres=m.run(senpack+" loaded: Scenario manager menu.",true);
-string scm=m.get_item_name(mres);
+if(senarpacks.length()==1) mres=runmenu("Scenario manager menu.");
+else if(senarpacks.length()>1) mres=runmenu(senpack+" loaded: Scenario manager menu.");
+string scm=itemname(mres);
 if(mres==0)
 {
 mainmenu();
@@ -291,20 +291,20 @@ mainmenu();
 void adscenmenu()
 {
 setupmenu();
-m.add_item_tts("actions", "act");
-m.add_item_tts("attacks", "ak");
-m.add_item_tts("body parts", "bpart");
-m.add_item_tts("character names", "cname");
-m.add_item_tts("character types", "ctype");
-m.add_item_tts("death messages", "dmessage");
-m.add_item_tts("effect statuses", "efstat");
-m.add_item_tts("moods", "mod");
-m.add_item_tts("pain messages", "pmessage");
-m.add_item_tts("reasons", "res");
-m.add_item_tts("template categories", "temps");
-m.add_item_tts("back", "back");
-int mres=m.run("Add scenarios menu. What would you like to add?",true);
-string ascm=m.get_item_name(mres);
+m.add_item("actions", "act");
+m.add_item("attacks", "ak");
+m.add_item("body parts", "bpart");
+m.add_item("character names", "cname");
+m.add_item("character types", "ctype");
+m.add_item("death messages", "dmessage");
+m.add_item("effect statuses", "efstat");
+m.add_item("moods", "mod");
+m.add_item("pain messages", "pmessage");
+m.add_item("reasons", "res");
+m.add_item("template categories", "temps");
+m.add_item("back", "back");
+int mres=runmenu("Add scenarios menu. What would you like to add?");
+string ascm=itemname(mres);
 if(mres==0)
 {
 scencredmenu();
@@ -608,9 +608,9 @@ newTemplate += texts[5] + " ";
 newTemplate += "{" + tokens[8] + "} ";
 newTemplate += texts[6];
 setupmenu(false);
-m.add_item_tts("Yes");
-m.add_item_tts("No");
-int mres = m.run("Would you like to make final edits to your template category before saving it?", true);
+m.add_item("Yes");
+m.add_item("No");
+int mres = runmenu("Would you like to make final edits to your template category before saving it?");
 if(mres == 0)
 {
 notimsg("Error", "Template creation aborted.");
@@ -649,20 +649,20 @@ scencredmenu();
 void edscenmenu()
 {
 setupmenu();
-m.add_item_tts("actions", "act2");
-m.add_item_tts("attacks", "ak2");
-m.add_item_tts("body parts", "bpart2");
-m.add_item_tts("character names", "cname2");
-m.add_item_tts("character types", "ctype2");
-m.add_item_tts("death messages", "dmessage2");
-m.add_item_tts("effect statuses", "efstat2");
-m.add_item_tts("moods", "mod2");
-m.add_item_tts("pain messages", "pmessage2");
-m.add_item_tts("reasons", "res2");
-m.add_item_tts("template categories", "temps2");
-m.add_item_tts("back", "back");
-int mres=m.run("Edit scenarios menu. What would you like to edit?",true);
-string escm=m.get_item_name(mres);
+m.add_item("actions", "act2");
+m.add_item("attacks", "ak2");
+m.add_item("body parts", "bpart2");
+m.add_item("character names", "cname2");
+m.add_item("character types", "ctype2");
+m.add_item("death messages", "dmessage2");
+m.add_item("effect statuses", "efstat2");
+m.add_item("moods", "mod2");
+m.add_item("pain messages", "pmessage2");
+m.add_item("reasons", "res2");
+m.add_item("template categories", "temps2");
+m.add_item("back", "back");
+int mres=runmenu("Edit scenarios menu. What would you like to edit?");
+string escm=itemname(mres);
 if(mres==0)
 {
 scencredmenu();
@@ -673,7 +673,7 @@ if (escm == "act2")
     actions.open("data/scenarios/" + senpack + "/actions.list", "r");
     actionsplit = actions.read();
     actions.close();
-    string[] rawActions = string_split(actionsplit, "\r\n", true);
+    string[] rawActions = string_split(actionsplit, "\r\n");
     string[] filteredActions;
     uint[] originalIndexes;
     filter_empty_lines(rawActions, filteredActions, originalIndexes);
@@ -685,9 +685,9 @@ if (escm == "act2")
     setupmenu(false);
     for (uint i = 0; i < filteredActions.length(); i++)
     {
-        m.add_item_tts(filteredActions[i], filteredActions[i], "", true);
+        m.add_item(filteredActions[i], filteredActions[i]);
     }
-    int mres = m.run("Select an action to edit", true);
+    int mres = runmenu("Select an action to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -725,7 +725,7 @@ if (escm == "ak2")
     attacks.open("data/scenarios/" + senpack + "/attacks.list", "r");
     attacksplit = attacks.read();
     attacks.close();
-    string[] rawAttacks = string_split(attacksplit, "\r\n", true);
+    string[] rawAttacks = string_split(attacksplit, "\r\n");
     string[] filteredAttacks;
     uint[] originalIndexes;
     filter_empty_lines(rawAttacks, filteredAttacks, originalIndexes);
@@ -737,9 +737,9 @@ if (escm == "ak2")
     setupmenu(false);
     for (uint i = 0; i < filteredAttacks.length(); i++)
     {
-        m.add_item_tts(filteredAttacks[i], filteredAttacks[i], "", true);
+        m.add_item(filteredAttacks[i], filteredAttacks[i]);
     }
-    int mres = m.run("Select an attack to edit", true);
+    int mres = runmenu("Select an attack to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -777,7 +777,7 @@ if (escm == "bpart2")
     bodyparts.open("data/scenarios/" + senpack + "/bodyparts.list", "r");
     bodypartsplit = bodyparts.read();
     bodyparts.close();
-    string[] rawBodyparts = string_split(bodypartsplit, "\r\n", true);
+    string[] rawBodyparts = string_split(bodypartsplit, "\r\n");
     string[] filteredBodyparts;
     uint[] originalIndexes;
     filter_empty_lines(rawBodyparts, filteredBodyparts, originalIndexes);
@@ -789,9 +789,9 @@ if (escm == "bpart2")
     setupmenu(false);
     for (uint i = 0; i < filteredBodyparts.length(); i++)
     {
-        m.add_item_tts(filteredBodyparts[i], filteredBodyparts[i], "", true);
+        m.add_item(filteredBodyparts[i], filteredBodyparts[i]);
     }
-    int mres = m.run("Select a body part to edit", true);
+    int mres = runmenu("Select a body part to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -829,7 +829,7 @@ if (escm == "cname2")
     charnames.open("data/scenarios/" + senpack + "/charnames.list", "r");
     charnamesplit = charnames.read();
     charnames.close();
-    string[] rawCharnames = string_split(charnamesplit, "\r\n", true);
+    string[] rawCharnames = string_split(charnamesplit, "\r\n");
     string[] filteredCharnames;
     uint[] originalIndexes;
     filter_empty_lines(rawCharnames, filteredCharnames, originalIndexes);
@@ -841,9 +841,9 @@ if (escm == "cname2")
     setupmenu(false);
     for (uint i = 0; i < filteredCharnames.length(); i++)
     {
-        m.add_item_tts(filteredCharnames[i], filteredCharnames[i], "", true);
+        m.add_item(filteredCharnames[i], filteredCharnames[i]);
     }
-    int mres = m.run("Select a character name to edit", true);
+    int mres = runmenu("Select a character name to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -881,7 +881,7 @@ if (escm == "ctype2")
     chartypes.open("data/scenarios/" + senpack + "/chartypes.list", "r");
     chartypesplit = chartypes.read();
     chartypes.close();
-    string[] rawChartypes = string_split(chartypesplit, "\r\n", true);
+    string[] rawChartypes = string_split(chartypesplit, "\r\n");
     string[] filteredChartypes;
     uint[] originalIndexes;
     filter_empty_lines(rawChartypes, filteredChartypes, originalIndexes);
@@ -893,9 +893,9 @@ if (escm == "ctype2")
     setupmenu(false);
     for (uint i = 0; i < filteredChartypes.length(); i++)
     {
-        m.add_item_tts(filteredChartypes[i], filteredChartypes[i], "", true);
+        m.add_item(filteredChartypes[i], filteredChartypes[i]);
     }
-    int mres = m.run("Select a character type to edit", true);
+    int mres = runmenu("Select a character type to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -933,7 +933,7 @@ if (escm == "dmessage2")
     deaths.open("data/scenarios/" + senpack + "/deaths.list", "r");
     deathsplit = deaths.read();
     deaths.close();
-    string[] rawDeaths = string_split(deathsplit, "\r\n", true);
+    string[] rawDeaths = string_split(deathsplit, "\r\n");
     string[] filteredDeaths;
     uint[] originalIndexes;
     filter_empty_lines(rawDeaths, filteredDeaths, originalIndexes);
@@ -945,9 +945,9 @@ if (escm == "dmessage2")
     setupmenu(false);
     for (uint i = 0; i < filteredDeaths.length(); i++)
     {
-        m.add_item_tts(filteredDeaths[i], filteredDeaths[i], "", true);
+        m.add_item(filteredDeaths[i], filteredDeaths[i]);
     }
-    int mres = m.run("Select a death message to edit", true);
+    int mres = runmenu("Select a death message to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -985,7 +985,7 @@ if (escm == "efstat2")
     effects.open("data/scenarios/" + senpack + "/effects.list", "r");
     effectsplit = effects.read();
     effects.close();
-    string[] rawEffects = string_split(effectsplit, "\r\n", true);
+    string[] rawEffects = string_split(effectsplit, "\r\n");
     string[] filteredEffects;
     uint[] originalIndexes;
     filter_empty_lines(rawEffects, filteredEffects, originalIndexes);
@@ -997,9 +997,9 @@ if (escm == "efstat2")
     setupmenu(false);
     for (uint i = 0; i < filteredEffects.length(); i++)
     {
-        m.add_item_tts(filteredEffects[i], filteredEffects[i], "", true);
+        m.add_item(filteredEffects[i], filteredEffects[i]);
     }
-    int mres = m.run("Select an effect status to edit", true);
+    int mres = runmenu("Select an effect status to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -1037,7 +1037,7 @@ if (escm == "mod2")
     moods.open("data/scenarios/" + senpack + "/moods.list", "r");
     moodsplit = moods.read();
     moods.close();
-    string[] rawMoods = string_split(moodsplit, "\r\n", true);
+    string[] rawMoods = string_split(moodsplit, "\r\n");
     string[] filteredMoods;
     uint[] originalIndexes;
     filter_empty_lines(rawMoods, filteredMoods, originalIndexes);
@@ -1049,9 +1049,9 @@ if (escm == "mod2")
     setupmenu(false);
     for (uint i = 0; i < filteredMoods.length(); i++)
     {
-        m.add_item_tts(filteredMoods[i], filteredMoods[i], "", true);
+        m.add_item(filteredMoods[i], filteredMoods[i]);
     }
-    int mres = m.run("Select a mood to edit", true);
+    int mres = runmenu("Select a mood to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -1089,7 +1089,7 @@ if (escm == "pmessage2")
     pains.open("data/scenarios/" + senpack + "/pains.list", "r");
     painsplit = pains.read();
     pains.close();
-    string[] rawPains = string_split(painsplit, "\r\n", true);
+    string[] rawPains = string_split(painsplit, "\r\n");
     string[] filteredPains;
     uint[] originalIndexes;
     filter_empty_lines(rawPains, filteredPains, originalIndexes);
@@ -1101,9 +1101,9 @@ if (escm == "pmessage2")
     setupmenu(false);
     for (uint i = 0; i < filteredPains.length(); i++)
     {
-        m.add_item_tts(filteredPains[i], filteredPains[i], "", true);
+        m.add_item(filteredPains[i], filteredPains[i]);
     }
-    int mres = m.run("Select a pain message to edit", true);
+    int mres = runmenu("Select a pain message to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -1141,7 +1141,7 @@ if (escm == "res2")
     reasons.open("data/scenarios/" + senpack + "/reasons.list", "r");
     reasonsplit = reasons.read();
     reasons.close();
-    string[] rawReasons = string_split(reasonsplit, "\r\n", true);
+    string[] rawReasons = string_split(reasonsplit, "\r\n");
     string[] filteredReasons;
     uint[] originalIndexes;
     filter_empty_lines(rawReasons, filteredReasons, originalIndexes);
@@ -1153,9 +1153,9 @@ if (escm == "res2")
     setupmenu(false);
     for (uint i = 0; i < filteredReasons.length(); i++)
     {
-        m.add_item_tts(filteredReasons[i], filteredReasons[i], "", true);
+        m.add_item(filteredReasons[i], filteredReasons[i]);
     }
-    int mres = m.run("Select a reason to edit", true);
+    int mres = runmenu("Select a reason to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -1193,7 +1193,7 @@ if(escm == "temps2")
     templates.open("data/scenarios/" + senpack + "/templates.list", "r");
     string contents = templates.read();
     templates.close();
-    string[] lines = string_split(contents, "\r\n", true);
+    string[] lines = string_split(contents, "\r\n");
     string[] categories;
     uint[] indices;
     for (uint i = 0; i < lines.length(); i++)
@@ -1212,9 +1212,9 @@ if(escm == "temps2")
     setupmenu(false);
     for (uint i = 0; i < categories.length(); i++)
     {
-        m.add_item_tts(categories[i], categories[i], "", true);
+        m.add_item(categories[i], categories[i]);
     }
-    int mres = m.run("Select a template category to edit", true);
+    int mres = runmenu("Select a template category to edit");
     if (mres == 0)
     {
         edscenmenu();
@@ -1252,20 +1252,20 @@ scencredmenu();
 void remscenmenu()
 {
 setupmenu();
-m.add_item_tts("actions", "act3");
-m.add_item_tts("attacks", "ak3");
-m.add_item_tts("body parts", "bpart3");
-m.add_item_tts("character names", "cname3");
-m.add_item_tts("character types", "ctype3");
-m.add_item_tts("death messages", "dmessage3");
-m.add_item_tts("effect statuses", "efstat3");
-m.add_item_tts("moods", "mod3");
-m.add_item_tts("pain messages", "pmessage3");
-m.add_item_tts("reasons", "res3");
-m.add_item_tts("template categories", "temps3");
-m.add_item_tts("back", "back");
-int mres=m.run("Remove scenarios menu. What would you like to remove?",true);
-string rscm=m.get_item_name(mres);
+m.add_item("actions", "act3");
+m.add_item("attacks", "ak3");
+m.add_item("body parts", "bpart3");
+m.add_item("character names", "cname3");
+m.add_item("character types", "ctype3");
+m.add_item("death messages", "dmessage3");
+m.add_item("effect statuses", "efstat3");
+m.add_item("moods", "mod3");
+m.add_item("pain messages", "pmessage3");
+m.add_item("reasons", "res3");
+m.add_item("template categories", "temps3");
+m.add_item("back", "back");
+int mres=runmenu("Remove scenarios menu. What would you like to remove?");
+string rscm=itemname(mres);
 if(mres==0)
 {
 scencredmenu();
@@ -1276,7 +1276,7 @@ if (rscm == "act3")
     actions.open("data/scenarios/" + senpack + "/actions.list", "r");
     actionsplit = actions.read();
     actions.close();
-    string[] rawActions = string_split(actionsplit, "\r\n", true);
+    string[] rawActions = string_split(actionsplit, "\r\n");
     string[] filteredActions;
     uint[] originalIndexes;
     filter_empty_lines(rawActions, filteredActions, originalIndexes);
@@ -1288,9 +1288,9 @@ if (rscm == "act3")
     setupmenu(false);
     for (uint i = 0; i < filteredActions.length(); i++)
     {
-        m.add_item_tts(filteredActions[i], filteredActions[i], "", true);
+        m.add_item(filteredActions[i], filteredActions[i]);
     }
-    int mres = m.run("Select an action to remove", true);
+    int mres = runmenu("Select an action to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1320,7 +1320,7 @@ if (rscm == "ak3")
     attacks.open("data/scenarios/" + senpack + "/attacks.list", "r");
     attacksplit = attacks.read();
     attacks.close();
-    string[] rawAttacks = string_split(attacksplit, "\r\n", true);
+    string[] rawAttacks = string_split(attacksplit, "\r\n");
     string[] filteredAttacks;
     uint[] originalIndexes;
     filter_empty_lines(rawAttacks, filteredAttacks, originalIndexes);
@@ -1332,9 +1332,9 @@ if (rscm == "ak3")
     setupmenu(false);
     for (uint i = 0; i < filteredAttacks.length(); i++)
     {
-        m.add_item_tts(filteredAttacks[i], filteredAttacks[i], "", true);
+        m.add_item(filteredAttacks[i], filteredAttacks[i]);
     }
-    int mres = m.run("Select an attack to remove", true);
+    int mres = runmenu("Select an attack to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1364,7 +1364,7 @@ if (rscm == "bpart3")
     bodyparts.open("data/scenarios/" + senpack + "/bodyparts.list", "r");
     bodypartsplit = bodyparts.read();
     bodyparts.close();
-    string[] rawBodyparts = string_split(bodypartsplit, "\r\n", true);
+    string[] rawBodyparts = string_split(bodypartsplit, "\r\n");
     string[] filteredBodyparts;
     uint[] originalIndexes;
     filter_empty_lines(rawBodyparts, filteredBodyparts, originalIndexes);
@@ -1376,9 +1376,9 @@ if (rscm == "bpart3")
     setupmenu(false);
     for (uint i = 0; i < filteredBodyparts.length(); i++)
     {
-        m.add_item_tts(filteredBodyparts[i], filteredBodyparts[i], "", true);
+        m.add_item(filteredBodyparts[i], filteredBodyparts[i]);
     }
-    int mres = m.run("Select a bodypart to remove", true);
+    int mres = runmenu("Select a bodypart to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1408,7 +1408,7 @@ if (rscm == "cname3")
     charnames.open("data/scenarios/" + senpack + "/charnames.list", "r");
     charnamesplit = charnames.read();
     charnames.close();
-    string[] rawCharnames = string_split(charnamesplit, "\r\n", true);
+    string[] rawCharnames = string_split(charnamesplit, "\r\n");
     string[] filteredCharnames;
     uint[] originalIndexes;
     filter_empty_lines(rawCharnames, filteredCharnames, originalIndexes);
@@ -1420,9 +1420,9 @@ if (rscm == "cname3")
     setupmenu(false);
     for (uint i = 0; i < filteredCharnames.length(); i++)
     {
-        m.add_item_tts(filteredCharnames[i], filteredCharnames[i], "", true);
+        m.add_item(filteredCharnames[i], filteredCharnames[i]);
     }
-    int mres = m.run("Select a character name to remove", true);
+    int mres = runmenu("Select a character name to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1452,7 +1452,7 @@ if (rscm == "ctype3")
     chartypes.open("data/scenarios/" + senpack + "/chartypes.list", "r");
     chartypesplit = chartypes.read();
     chartypes.close();
-    string[] rawChartypes = string_split(chartypesplit, "\r\n", true);
+    string[] rawChartypes = string_split(chartypesplit, "\r\n");
     string[] filteredChartypes;
     uint[] originalIndexes;
     filter_empty_lines(rawChartypes, filteredChartypes, originalIndexes);
@@ -1464,9 +1464,9 @@ if (rscm == "ctype3")
     setupmenu(false);
     for (uint i = 0; i < filteredChartypes.length(); i++)
     {
-        m.add_item_tts(filteredChartypes[i], filteredChartypes[i], "", true);
+        m.add_item(filteredChartypes[i], filteredChartypes[i]);
     }
-    int mres = m.run("Select a character type to remove", true);
+    int mres = runmenu("Select a character type to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1496,7 +1496,7 @@ if (rscm == "dmessage3")
     deaths.open("data/scenarios/" + senpack + "/deaths.list", "r");
     deathsplit = deaths.read();
     deaths.close();
-    string[] rawDeaths = string_split(deathsplit, "\r\n", true);
+    string[] rawDeaths = string_split(deathsplit, "\r\n");
     string[] filteredDeaths;
     uint[] originalIndexes;
     filter_empty_lines(rawDeaths, filteredDeaths, originalIndexes);
@@ -1508,9 +1508,9 @@ if (rscm == "dmessage3")
     setupmenu(false);
     for (uint i = 0; i < filteredDeaths.length(); i++)
     {
-        m.add_item_tts(filteredDeaths[i], filteredDeaths[i], "", true);
+        m.add_item(filteredDeaths[i], filteredDeaths[i]);
     }
-    int mres = m.run("Select a death message to remove", true);
+    int mres = runmenu("Select a death message to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1540,7 +1540,7 @@ if (rscm == "efstat3")
     effects.open("data/scenarios/" + senpack + "/effects.list", "r");
     effectsplit = effects.read();
     effects.close();
-    string[] rawEffects = string_split(effectsplit, "\r\n", true);
+    string[] rawEffects = string_split(effectsplit, "\r\n");
     string[] filteredEffects;
     uint[] originalIndexes;
     filter_empty_lines(rawEffects, filteredEffects, originalIndexes);
@@ -1552,9 +1552,9 @@ if (rscm == "efstat3")
     setupmenu(false);
     for (uint i = 0; i < filteredEffects.length(); i++)
     {
-        m.add_item_tts(filteredEffects[i], filteredEffects[i], "", true);
+        m.add_item(filteredEffects[i], filteredEffects[i]);
     }
-    int mres = m.run("Select an effect status to remove", true);
+    int mres = runmenu("Select an effect status to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1584,7 +1584,7 @@ if (rscm == "mod3")
     moods.open("data/scenarios/" + senpack + "/moods.list", "r");
     moodsplit = moods.read();
     moods.close();
-    string[] rawMoods = string_split(moodsplit, "\r\n", true);
+    string[] rawMoods = string_split(moodsplit, "\r\n");
     string[] filteredMoods;
     uint[] originalIndexes;
     filter_empty_lines(rawMoods, filteredMoods, originalIndexes);
@@ -1596,9 +1596,9 @@ if (rscm == "mod3")
     setupmenu(false);
     for (uint i = 0; i < filteredMoods.length(); i++)
     {
-        m.add_item_tts(filteredMoods[i], filteredMoods[i], "", true);
+        m.add_item(filteredMoods[i], filteredMoods[i]);
     }
-    int mres = m.run("Select a mood to remove", true);
+    int mres = runmenu("Select a mood to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1628,7 +1628,7 @@ if (rscm == "pmessage3")
     pains.open("data/scenarios/" + senpack + "/pains.list", "r");
     painsplit = pains.read();
     pains.close();
-    string[] rawPains = string_split(painsplit, "\r\n", true);
+    string[] rawPains = string_split(painsplit, "\r\n");
     string[] filteredPains;
     uint[] originalIndexes;
     filter_empty_lines(rawPains, filteredPains, originalIndexes);
@@ -1640,9 +1640,9 @@ if (rscm == "pmessage3")
     setupmenu(false);
     for (uint i = 0; i < filteredPains.length(); i++)
     {
-        m.add_item_tts(filteredPains[i], filteredPains[i], "", true);
+        m.add_item(filteredPains[i], filteredPains[i]);
     }
-    int mres = m.run("Select a pain message to remove", true);
+    int mres = runmenu("Select a pain message to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1672,7 +1672,7 @@ if (rscm == "res3")
     reasons.open("data/scenarios/" + senpack + "/reasons.list", "r");
     reasonsplit = reasons.read();
     reasons.close();
-    string[] rawReasons = string_split(reasonsplit, "\r\n", true);
+    string[] rawReasons = string_split(reasonsplit, "\r\n");
     string[] filteredReasons;
     uint[] originalIndexes;
     filter_empty_lines(rawReasons, filteredReasons, originalIndexes);
@@ -1684,9 +1684,9 @@ if (rscm == "res3")
     setupmenu(false);
     for (uint i = 0; i < filteredReasons.length(); i++)
     {
-        m.add_item_tts(filteredReasons[i], filteredReasons[i], "", true);
+        m.add_item(filteredReasons[i], filteredReasons[i]);
     }
-    int mres = m.run("Select a reason to remove", true);
+    int mres = runmenu("Select a reason to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1716,7 +1716,7 @@ if(rscm == "temps3")
     templates.open("data/scenarios/" + senpack + "/templates.list", "r");
     string contents = templates.read();
     templates.close();
-    string[] lines = string_split(contents, "\r\n", true);
+    string[] lines = string_split(contents, "\r\n");
     string[] categories;
     uint[] indices;
     for (uint i = 0; i < lines.length(); i++)
@@ -1735,9 +1735,9 @@ if(rscm == "temps3")
     setupmenu(false);
     for (uint i = 0; i < categories.length(); i++)
     {
-        m.add_item_tts(categories[i], categories[i], "", true);
+        m.add_item(categories[i], categories[i]);
     }
-    int mres = m.run("Select a template category to remove", true);
+    int mres = runmenu("Select a template category to remove");
     if (mres == 0)
     {
         remscenmenu();
@@ -1776,20 +1776,20 @@ scencredmenu();
 void vewscenmenu()
 {
 setupmenu();
-m.add_item_tts("actions", "act4");
-m.add_item_tts("attacks", "ak4");
-m.add_item_tts("body parts", "bpart4");
-m.add_item_tts("character names", "cname4");
-m.add_item_tts("character types", "ctype4");
-m.add_item_tts("death messages", "dmessage4");
-m.add_item_tts("effect statuses", "efstat4");
-m.add_item_tts("moods", "mod4");
-m.add_item_tts("pain messages", "pmessage4");
-m.add_item_tts("reasons", "res4");
-m.add_item_tts("template categories", "temps4");
-m.add_item_tts("back", "back");
-int mres=m.run("View scenarios menu. What would you like to view?",true);
-string vscm=m.get_item_name(mres);
+m.add_item("actions", "act4");
+m.add_item("attacks", "ak4");
+m.add_item("body parts", "bpart4");
+m.add_item("character names", "cname4");
+m.add_item("character types", "ctype4");
+m.add_item("death messages", "dmessage4");
+m.add_item("effect statuses", "efstat4");
+m.add_item("moods", "mod4");
+m.add_item("pain messages", "pmessage4");
+m.add_item("reasons", "res4");
+m.add_item("template categories", "temps4");
+m.add_item("back", "back");
+int mres=runmenu("View scenarios menu. What would you like to view?");
+string vscm=itemname(mres);
 if(mres==0)
 {
 scencredmenu();
@@ -1800,7 +1800,7 @@ if(vscm=="act4")
     actions.open("data/scenarios/" + senpack + "/actions.list", "r");
     actionsplit = actions.read();
     actions.close();
-    action = string_split(actionsplit, "\r\n", true);
+    action = string_split(actionsplit, "\r\n");
     string[] filtered_actions;
     uint[] original_indices;
     filter_empty_lines(action, filtered_actions, original_indices);
@@ -1812,9 +1812,9 @@ if(vscm=="act4")
     setupmenu(false);
     for(uint i = 0; i < filtered_actions.length(); i++)
     {
-        m.add_item_tts(filtered_actions[i], "", "", false);
+        m.add_item(filtered_actions[i], "", -1, false);
     }
-    int mres = m.run("Actions viewer", true);
+    int mres = runmenu("Actions viewer");
     if(mres == 0)
     {
         vewscenmenu();
@@ -1830,7 +1830,7 @@ if(vscm=="ak4")
     attacks.open("data/scenarios/" + senpack + "/attacks.list", "r");
     attacksplit = attacks.read();
     attacks.close();
-    attack = string_split(attacksplit, "\r\n", true);
+    attack = string_split(attacksplit, "\r\n");
     string[] filtered_attacks;
     uint[] original_indices;
     filter_empty_lines(attack, filtered_attacks, original_indices);
@@ -1842,9 +1842,9 @@ if(vscm=="ak4")
 setupmenu(false);
     for(uint i = 0; i < filtered_attacks.length(); i++)
     {
-        m.add_item_tts(filtered_attacks[i], "", "", false);
+        m.add_item(filtered_attacks[i], "", -1, false);
     }
-    int mres = m.run("attacks viewer", true);
+    int mres = runmenu("attacks viewer");
     if(mres == 0)
     {
         vewscenmenu();
@@ -1860,7 +1860,7 @@ if(vscm=="bpart4")
     bodyparts.open("data/scenarios/" + senpack + "/bodyparts.list", "r");
     bodypartsplit = bodyparts.read();
     bodyparts.close();
-    bodypart = string_split(bodypartsplit, "\r\n", true);
+    bodypart = string_split(bodypartsplit, "\r\n");
     string[] filtered_bodyparts;
     uint[] original_indices;
     filter_empty_lines(bodypart, filtered_bodyparts, original_indices);
@@ -1872,9 +1872,9 @@ if(vscm=="bpart4")
 setupmenu(false);
     for(uint i = 0; i < filtered_bodyparts.length(); i++)
     {
-        m.add_item_tts(filtered_bodyparts[i], "", "", false);
+        m.add_item(filtered_bodyparts[i], "", -1, false);
     }
-    int mres = m.run("body parts viewer", true);
+    int mres = runmenu("body parts viewer");
     if(mres == 0)
     {
         vewscenmenu();
@@ -1890,7 +1890,7 @@ if(vscm=="cname4")
     charnames.open("data/scenarios/" + senpack + "/charnames.list", "r");
     charnamesplit = charnames.read();
     charnames.close();
-    charname = string_split(charnamesplit, "\r\n", true);
+    charname = string_split(charnamesplit, "\r\n");
     string[] filtered_charnames;
     uint[] original_indices;
     filter_empty_lines(charname, filtered_charnames, original_indices);
@@ -1902,9 +1902,9 @@ if(vscm=="cname4")
     setupmenu(false);
     for(uint i = 0; i < filtered_charnames.length(); i++)
     {
-        m.add_item_tts(filtered_charnames[i], "", "", false);
+        m.add_item(filtered_charnames[i], "", -1, false);
     }
-    int mres = m.run("character names viewer", true);
+    int mres = runmenu("character names viewer");
     if(mres == 0)
     {
         vewscenmenu();
@@ -1920,7 +1920,7 @@ if(vscm=="ctype4")
     chartypes.open("data/scenarios/" + senpack + "/chartypes.list", "r");
     chartypesplit = chartypes.read();
     chartypes.close();
-    chartype = string_split(chartypesplit, "\r\n", true);
+    chartype = string_split(chartypesplit, "\r\n");
     string[] filtered_chartypes;
     uint[] original_indices;
     filter_empty_lines(chartype, filtered_chartypes, original_indices);
@@ -1932,9 +1932,9 @@ if(vscm=="ctype4")
     setupmenu(false);
     for(uint i = 0; i < filtered_chartypes.length(); i++)
     {
-        m.add_item_tts(filtered_chartypes[i], "", "", false);
+        m.add_item(filtered_chartypes[i], "", -1, false);
     }
-    int mres = m.run("character types viewer", true);
+    int mres = runmenu("character types viewer");
     if(mres == 0)
     {
         vewscenmenu();
@@ -1950,7 +1950,7 @@ if(vscm=="dmessage4")
     deaths.open("data/scenarios/" + senpack + "/deaths.list", "r");
     deathsplit = deaths.read();
     deaths.close();
-    death = string_split(deathsplit, "\r\n", true);
+    death = string_split(deathsplit, "\r\n");
     string[] filtered_deaths;
     uint[] original_indices;
     filter_empty_lines(death, filtered_deaths, original_indices);
@@ -1962,9 +1962,9 @@ if(vscm=="dmessage4")
     setupmenu(false);
     for(uint i = 0; i < filtered_deaths.length(); i++)
     {
-        m.add_item_tts(filtered_deaths[i], "", "", false);
+        m.add_item(filtered_deaths[i], "", -1, false);
     }
-    int mres = m.run("death messages viewer", true);
+    int mres = runmenu("death messages viewer");
     if(mres == 0)
     {
         vewscenmenu();
@@ -1980,7 +1980,7 @@ if(vscm=="efstat4")
     effects.open("data/scenarios/" + senpack + "/effects.list", "r");
     effectsplit = effects.read();
     effects.close();
-    effect = string_split(effectsplit, "\r\n", true);
+    effect = string_split(effectsplit, "\r\n");
     string[] filtered_effects;
     uint[] original_indices;
     filter_empty_lines(effect, filtered_effects, original_indices);
@@ -1992,9 +1992,9 @@ if(vscm=="efstat4")
     setupmenu(false);
     for(uint i = 0; i < filtered_effects.length(); i++)
     {
-        m.add_item_tts(filtered_effects[i], "", "", false);
+        m.add_item(filtered_effects[i], "", -1, false);
     }
-    int mres = m.run("effect statuses viewer", true);
+    int mres = runmenu("effect statuses viewer");
     if(mres == 0)
     {
         vewscenmenu();
@@ -2010,7 +2010,7 @@ if(vscm=="mod4")
     moods.open("data/scenarios/" + senpack + "/moods.list", "r");
     moodsplit = moods.read();
     moods.close();
-    mood = string_split(moodsplit, "\r\n", true);
+    mood = string_split(moodsplit, "\r\n");
     string[] filtered_moods;
     uint[] original_indices;
     filter_empty_lines(mood, filtered_moods, original_indices);
@@ -2022,9 +2022,9 @@ if(vscm=="mod4")
     setupmenu(false);
     for(uint i = 0; i < filtered_moods.length(); i++)
     {
-        m.add_item_tts(filtered_moods[i], "", "", false);
+        m.add_item(filtered_moods[i], "", -1, false);
     }
-    int mres = m.run("moods viewer", true);
+    int mres = runmenu("moods viewer");
     if(mres == 0)
     {
         vewscenmenu();
@@ -2040,7 +2040,7 @@ if(vscm=="pmessage4")
     pains.open("data/scenarios/" + senpack + "/pains.list", "r");
     painsplit = pains.read();
     pains.close();
-    pain = string_split(painsplit, "\r\n", true);
+    pain = string_split(painsplit, "\r\n");
     string[] filtered_pains;
     uint[] original_indices;
     filter_empty_lines(pain, filtered_pains, original_indices);
@@ -2052,9 +2052,9 @@ if(vscm=="pmessage4")
     setupmenu(false);
     for(uint i = 0; i < filtered_pains.length(); i++)
     {
-        m.add_item_tts(filtered_pains[i], "", "", false);
+        m.add_item(filtered_pains[i], "", -1, false);
     }
-    int mres = m.run("pain messages viewer", true);
+    int mres = runmenu("pain messages viewer");
     if(mres == 0)
     {
         vewscenmenu();
@@ -2070,7 +2070,7 @@ if(vscm=="res4")
     reasons.open("data/scenarios/" + senpack + "/reasons.list", "r");
     reasonsplit = reasons.read();
     reasons.close();
-    reason = string_split(reasonsplit, "\r\n", true);
+    reason = string_split(reasonsplit, "\r\n");
     string[] filtered_reasons;
     uint[] original_indices;
     filter_empty_lines(reason, filtered_reasons, original_indices);
@@ -2082,9 +2082,9 @@ if(vscm=="res4")
     setupmenu(false);
     for(uint i = 0; i < filtered_reasons.length(); i++)
     {
-        m.add_item_tts(filtered_reasons[i], "", "", false);
+        m.add_item(filtered_reasons[i], "", -1, false);
     }
-    int mres = m.run("reasons viewer", true);
+    int mres = runmenu("reasons viewer");
     if(mres == 0)
     {
         vewscenmenu();
@@ -2100,7 +2100,7 @@ if(vscm == "temps4")
     templates.open("data/scenarios/" + senpack + "/templates.list", "r");
     string contents = templates.read();
     templates.close();
-    string[] lines = string_split(contents, "\r\n", true);
+    string[] lines = string_split(contents, "\r\n");
     string[] entries;
     for (uint i = 0; i < lines.length(); i++)
     {
@@ -2119,9 +2119,9 @@ if(vscm == "temps4")
     setupmenu(false);
     for (uint i = 0; i < entries.length(); i++)
     {
-        m.add_item_tts(entries[i], "", "", false);
+        m.add_item(entries[i], "", -1, false);
     }
-    int mres = m.run("Template categories viewer", true);
+    int mres = runmenu("Template categories viewer");
     if (mres == 0)
     {
         vewscenmenu();
@@ -2140,23 +2140,23 @@ void statsmenu()
 {
 getscen();
 setupmenu();
-    m.add_item_tts("Actions: " + count_non_empty(action) + " entries.");
-    m.add_item_tts("Attacks: " + count_non_empty(attack) + " entries.");
-    m.add_item_tts("Body parts: " + count_non_empty(bodypart) + " entries.");
-    m.add_item_tts("Character names: " + count_non_empty(charname) + " entries.");
-    m.add_item_tts("Character types: " + count_non_empty(chartype) + " entries.");
+    m.add_item("Actions: " + count_non_empty(action) + " entries.");
+    m.add_item("Attacks: " + count_non_empty(attack) + " entries.");
+    m.add_item("Body parts: " + count_non_empty(bodypart) + " entries.");
+    m.add_item("Character names: " + count_non_empty(charname) + " entries.");
+    m.add_item("Character types: " + count_non_empty(chartype) + " entries.");
     deaths.open("data/scenarios/" + senpack + "/deaths.list", "r");
     deathsplit = deaths.read();
-    death = string_split(deathsplit, "\r\n", true);
-    m.add_item_tts("Death messages: " + count_non_empty(death) + " entries.");
-m.add_item_tts("Effect statuses: " + count_non_empty(effect) + " entries.");
-    m.add_item_tts("Moods: " + count_non_empty(mood) + " entries.");
-    m.add_item_tts("Pain messages: " + count_non_empty(pain) + " entries.");
-    m.add_item_tts("Reasons: " + count_non_empty(reason) + " entries.");
+    death = string_split(deathsplit, "\r\n");
+    m.add_item("Death messages: " + count_non_empty(death) + " entries.");
+m.add_item("Effect statuses: " + count_non_empty(effect) + " entries.");
+    m.add_item("Moods: " + count_non_empty(mood) + " entries.");
+    m.add_item("Pain messages: " + count_non_empty(pain) + " entries.");
+    m.add_item("Reasons: " + count_non_empty(reason) + " entries.");
     templates.open("data/scenarios/" + senpack + "/templates.list", "r");
     string tempData = templates.read();
     templates.close();
-    string[] tempLines = string_split(tempData, "\r\n", true);
+    string[] tempLines = string_split(tempData, "\r\n");
     int templateCount = 0;
     for (uint i = 0; i < tempLines.length(); i++)
     {
@@ -2164,14 +2164,14 @@ m.add_item_tts("Effect statuses: " + count_non_empty(effect) + " entries.");
         if (trimmed.starts_with("[") && trimmed.ends_with("]"))
             templateCount++;
     }
-    m.add_item_tts("Template categories: " + templateCount + " entries.");
-m.add_item_tts("back", "back");
+    m.add_item("Template categories: " + templateCount + " entries.");
+m.add_item("back", "back");
 string[] senarpacks=find_directories("data/scenarios/*");
 int mres;
-if(senarpacks.length()==1) mres=m.run("Scenario statistics menu.",true);
-else if(senarpacks.length()>1) mres=m.run(senpack+" loaded: Scenario statistics menu.",true);
-string stm=m.get_item_name(mres);
-if(mres==0 or mres>=m.get_item_name(mres))
+if(senarpacks.length()==1) mres=runmenu("Scenario statistics menu.");
+else if(senarpacks.length()>1) mres=runmenu(senpack+" loaded: Scenario statistics menu.");
+string stm=itemname(mres);
+if(mres==0)
 {
 mainmenu();
 }

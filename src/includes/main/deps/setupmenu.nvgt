@@ -1,0 +1,51 @@
+// setupmenu.nvgt - configures the shared form_menu `m` and bridges the app's old menu calls.
+//
+// The app was written against dynamic_menu_pro (m_pro), whose run() returned a 1-based index
+// (0 = escape). The modern form_menu returns a 0-based index (-1 = escape). Rather than rewrite
+// the index math in every one of the ~40 menu blocks (which edit and delete the user's list
+// files, so an off-by-one would corrupt data), runmenu()/itemname() preserve the 1-based
+// convention on top of form_menu. Every call site keeps its existing `mres==0 means back`,
+// `senarpacks[mres-1]`, and `mres<=length` logic unchanged.
+
+// Menu music tracks, in the new loose-sound layout (named music1, music2, mus3 on disk).
+string[] menu_music_tracks = {
+"sounds/main/ui/menu/music1.ogg",
+"sounds/main/ui/menu/music2.ogg",
+"sounds/main/ui/menu/mus3.ogg"
+};
+
+void setupmenu(bool music_added = true)
+{
+m.reset(true); // clears items and settings; recreates the form window and OK/Cancel buttons
+menumusvolume = -10;
+if (music_added) m.add_music(menu_music_tracks[random(0, menu_music_tracks.length() - 1)]);
+else m.add_music(""); // empty path closes any playing menu music (submenu, no music)
+m.wrap = true;
+m.focus_first_item = false; // user must arrow onto the first item (no auto-focus)
+m.first_letter_navigation = true;
+m.side_scrolling = false;
+m.speak_position_information = false; // speak the item, but not "N of M"
+m.click_sound = "sounds/main/ui/menu/click.ogg";
+m.enter_sound = "sounds/main/ui/menu/enter.ogg";
+m.open_sound = "sounds/main/ui/menu/open.ogg";
+m.wrap_sound = "sounds/main/ui/menu/click.ogg";
+m.edge_sound = "sounds/main/ui/menu/click.ogg";
+m.close_sound = "sounds/main/ui/menu/enter.ogg";
+if (music_added) m.play_music();
+}
+
+// Run the shared menu with `intro` spoken on open. Returns 1..N for a selection, 0 for escape,
+// matching the old dynamic_menu_pro.run(intro, true) contract the call sites were built around.
+int runmenu(const string&in intro)
+{
+m.intro_text = intro;
+int r = m.run();
+return r < 0 ? 0 : r + 1;
+}
+
+// 1-based item id lookup, matching the old dynamic_menu_pro.get_item_name(index).
+string itemname(int one_based)
+{
+if (one_based < 1) return "";
+return m.get_item_id(one_based - 1);
+}
