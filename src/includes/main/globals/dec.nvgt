@@ -1,0 +1,16 @@
+double ambvolume=-10, ambpan=0, ambpitch=100, musicvolume=-10, musicpan=0, musicpitch=100;
+double health=10000, maxhealth=10000;
+int ambslot, musicslot;
+int dmg=0;
+string[] action, attack, bodypart, charname, chartype, effect, death, mood, pain, reason;
+string actionsplit, attacksplit, bodypartsplit, charnamesplit, chartypesplit, effectsplit, deathsplit, moodsplit, painsplit, reasonsplit;
+string randomaction, randomattack, randombodypart, randomcharname, randomchartype, randomeffect, randomdeath, randommood, randompain, randomreason;
+string sentemp;
+string disachars="@#$%^&*()[]{};:'\"\\|<>/+-=`~";
+string disadesc="This character is not allowed.";
+string sengender="male";
+string senpack="default";
+form_menu m;
+file actions, bodyparts, attacks, deaths, charnames, chartypes, effects, moods, pains, reasons, templates;
+sound_pool deathpool, painpool, pool, spool, temp;
+virtual_dialogs vd;

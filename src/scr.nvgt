@@ -1,0 +1,7 @@
+#include"includes/includes.nvgt"
+
+void main()
+{
+show_window("Scenario generator, "+"version "+version);
+mainmenu();
+}
